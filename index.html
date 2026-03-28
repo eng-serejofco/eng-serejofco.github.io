@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francisco Serejo | Portfólio de Dados</title>
+  <meta name="description" content="Portfólio de projetos de dados, dashboards e soluções analíticas de Francisco Serejo." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --card-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+      --white: #ffffff;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 56px 0 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 16px;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 44px;
+      line-height: 1.1;
+      color: var(--white);
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      border: 1px solid var(--border);
+      transition: 0.2s ease;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: transparent;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(31,41,55,0.8), rgba(17,24,39,0.95));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      color: var(--white);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.08);
+      border: 1px solid rgba(56,189,248,0.2);
+      color: #c9f1ff;
+      font-size: 14px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .project-content {
+      padding: 20px;
+    }
+
+    .project-content h3 {
+      margin: 0 0 10px;
+      color: var(--white);
+      font-size: 22px;
+    }
+
+    .project-meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+    }
+
+    .video-wrapper iframe,
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      border-left: 3px solid var(--accent);
+      padding: 6px 0 6px 14px;
+      color: var(--muted);
+    }
+
+    .timeline-item strong {
+      color: var(--white);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      padding: 28px 0 50px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <div>
+        <span class="badge">Portfólio de Dados</span>
+        <h1>Francisco Serejo</h1>
+        <p class="subtitle">
+          Analista de Dados e Engenheiro de Dados com foco em pipelines, modelagem,
+          indicadores operacionais e visualização de dados para apoio à decisão.
+        </p>
+        <div class="cta-group">
+          <a class="button primary" href="#projetos">Ver projetos</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/seu-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/seuusuario" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="stats">
+          <div class="stat-card">
+            <strong>Databricks</strong>
+            Engenharia de dados, pipelines e arquitetura medalhão.
+          </div>
+          <div class="stat-card">
+            <strong>Power BI</strong>
+            Dashboards, KPIs e análise orientada ao negócio.
+          </div>
+          <div class="stat-card">
+            <strong>SQL + Python</strong>
+            Tratamento, automação e análise de dados.
+          </div>
+          <div class="stat-card">
+            <strong>Azure</strong>
+            Data Factory, ADLS, Dataverse e ecossistema Microsoft.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h2>Sobre mim</h2>
+        <p class="section-intro">
+          Atuo na construção de soluções de dados com foco em transformar necessidades operacionais
+          e analíticas em entregas concretas. Meu interesse principal está em engenharia de dados,
+          business intelligence e no desenvolvimento de produtos analíticos que tragam clareza para a tomada de decisão.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Tecnologias</h2>
+        <div class="skills">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Databricks</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Azure Data Factory</span>
+          <span class="tag">Azure Data Lake</span>
+          <span class="tag">Dataverse</span>
+          <span class="tag">Microsoft Fabric</span>
+          <span class="tag">Power Query</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Git</span>
+          <span class="tag">Modelagem Dimensional</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="container">
+        <h2>Projetos em destaque</h2>
+        <p class="section-intro">
+          Cada projeto abaixo foi estruturado para mostrar o contexto do problema, a arquitetura adotada,
+          as tecnologias utilizadas e a solução funcionando por meio de vídeo ou demonstração.
+        </p>
+
+        <div class="projects">
+          <article class="project-card">
+            <div class="video-wrapper">
+              <div class="video-placeholder">Substitua este espaço pelo vídeo do projeto no YouTube</div>
+              <!-- Exemplo para incorporar vídeo:
+              <iframe src="https://www.youtube.com/embed/SEU_VIDEO_ID" title="Demonstração do projeto" allowfullscreen></iframe>
+              -->
+            </div>
+            <div class="project-content">
+              <h3>Painel de Desempenho Operacional</h3>
+              <div class="project-meta">Databricks • Power BI • SQL • Arquitetura medalhão</div>
+              <p>
+                Solução analítica para acompanhamento de indicadores operacionais, com pipeline de dados,
+                cálculo de métricas e visualização interativa para apoio à decisão.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/seuusuario/projeto-1" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="#">Vídeo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="video-wrapper">
+              <div class="video-placeholder">Substitua este espaço pelo vídeo do projeto no YouTube</div>
+            </div>
+            <div class="project-content">
+              <h3>Pipeline de Dados em Nuvem</h3>
+              <div class="project-meta">Azure • Databricks • Python • Data Engineering</div>
+              <p>
+                Implementação de pipeline para ingestão, tratamento e disponibilização de dados analíticos,
+                com foco em escalabilidade, organização em camadas e confiabilidade da informação.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/seuusuario/projeto-2" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="#">Vídeo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="video-wrapper">
+              <div class="video-placeholder">Substitua este espaço por vídeo, GIF ou imagem do dashboard</div>
+            </div>
+            <div class="project-content">
+              <h3>Análise Estatística Aplicada</h3>
+              <div class="project-meta">Python • Jupyter • Pandas • Visualização</div>
+              <p>
+                Projeto de análise estatística para exploração de comportamento operacional,
+                incluindo tratamento de dados, análise descritiva e comunicação visual dos resultados.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/seuusuario/projeto-3" target="_blank" rel="noopener noreferrer">Repositório</a>
+                <a href="#">Vídeo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="video-wrapper">
+              <div class="video-placeholder">Espaço para um projeto adicional relevante</div>
+            </div>
+            <div class="project-content">
+              <h3>Projeto 4</h3>
+              <div class="project-meta">Tecnologias principais</div>
+              <p>
+                Use este espaço para um quarto projeto que reforce sua narrativa como profissional de dados.
+              </p>
+              <div class="project-links">
+                <a href="#">Repositório</a>
+                <a href="#">Vídeo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Como eu estruturo as soluções</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong>1. Entendimento do problema</strong>
+            Tradução da necessidade do negócio em perguntas analíticas e requisitos técnicos.
+          </div>
+          <div class="timeline-item">
+            <strong>2. Engenharia dos dados</strong>
+            Construção de pipelines, tratamento, modelagem e padronização da informação.
+          </div>
+          <div class="timeline-item">
+            <strong>3. Camada analítica</strong>
+            Desenvolvimento de indicadores, regras de negócio e visualização para consumo final.
+          </div>
+          <div class="timeline-item">
+            <strong>4. Comunicação da solução</strong>
+            Documentação, demonstração em vídeo e apresentação clara do valor entregue.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Contato</h2>
+        <p class="section-intro">
+          Para oportunidades, networking ou troca de experiências sobre dados e analytics:
+        </p>
+        <p>
+          E-mail: <a href="mailto:serejo.fco@gmail.com">serejo.fco@gmail.com</a><br>
+          LinkedIn: <a href="https://www.linkedin.com/in/seu-link" target="_blank" rel="noopener noreferrer">linkedin.com/in/seu-link</a><br>
+          GitHub: <a href="https://github.com/seuusuario" target="_blank" rel="noopener noreferrer">github.com/seuusuario</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Francisco Serejo • Portfólio de Dados
+    </div>
+  </footer>
+</body>
+</html>
